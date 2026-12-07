@@ -70,6 +70,9 @@ export const STATUSES = [
   { value: 'Law found, details being checked', meaning: 'We are checking what the law requires.' },
   { value: 'Bill in progress', meaning: 'A bill has been filed and has not passed.' },
   { value: 'Bill did not pass (may return)', meaning: 'A bill did not pass; it may return.' },
+  { value: 'Passed, no governor action found', meaning: 'The bill passed the legislature; we found no governor signature or veto yet.' },
+  { value: 'Signed, start date being re-checked', meaning: 'Signed into law; we are re-checking the start date.' },
+  { value: 'Being re-checked', meaning: 'We are checking this row again; the rule is not shown until it is confirmed.' },
   { value: 'No law found', meaning: 'We have not found a plug-in solar law.' },
   { value: 'Not yet researched', meaning: "We have not looked into this territory's rules yet." },
 ];
