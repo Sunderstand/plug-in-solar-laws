@@ -7,3 +7,4 @@ Data versions only. What changed in each state: https://sunderstand.com/plug-in-
 - data-2026-11-26: 9 row(s) changed; data last checked 2026-11-25; 56 rows
 - data-2026-12-07: 47 row(s) changed; data last checked 2026-12-07; 56 rows
 - data-2026-12-07-2254: 1 row(s) changed; data last checked 2026-12-07; 56 rows
+- data-2026-12-08: 3 row(s) changed; data last checked 2026-12-08; 56 rows

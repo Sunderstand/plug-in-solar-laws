@@ -5,7 +5,7 @@
   "canonical_url": "https://sunderstand.com/plug-in-solar/legislation",
   "source_csv": "https://sunderstand.com/plug-in-solar/legislation/laws.csv",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-08",
   "row_count": 56,
   "columns": [
     {
@@ -115,7 +115,7 @@
       "takes_effect": "2027-01-01",
       "source_link": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2026&id=1317&txtFormat=html",
       "source_page": "https://sunderstand.com/plug-in-solar/new-hampshire",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
     },
     {
       "state": "New Jersey",
@@ -187,7 +187,7 @@
       "takes_effect": null,
       "source_link": "https://ohiohouse.gov/legislation/136/hb755/status",
       "source_page": "https://sunderstand.com/plug-in-solar/ohio",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
     },
     {
       "state": "Pennsylvania",
@@ -196,7 +196,7 @@
       "takes_effect": null,
       "source_link": "https://www.palegis.us/legislation/bills/2025/hb1971",
       "source_page": "https://sunderstand.com/plug-in-solar/pennsylvania",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-08"
     },
     {
       "state": "Alaska",
