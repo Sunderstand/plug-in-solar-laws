@@ -87,7 +87,7 @@ jobs:
           TAG: ${{ steps.build.outputs.tag }}
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check -q "kaggle==2.2.5"
+          python -m pip install --disable-pip-version-check -q "kaggle==2.2.5" "six==1.17.0"
           d="$RUNNER_TEMP/kaggle"; mkdir -p "$d"
           cp laws.csv laws.json "$d"/
           # Fill the description and date from laws.json (counts are never typed).
