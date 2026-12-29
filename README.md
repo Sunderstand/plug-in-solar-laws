@@ -6,9 +6,9 @@
 
 **Informational, not legal advice; verify with the source link.**
 
-**Last checked:** <!-- last_checked -->2026-12-08<!-- /last_checked --> (the newest `checked_on`). **Rows:** <!-- row_count -->56<!-- /row_count -->. Files: `laws.csv`, and `laws.json` (same rows, blanks as `null`, plus `last_checked`). Source: <https://sunderstand.com/plug-in-solar/legislation/laws.csv>
+**Last checked:** <!-- last_checked -->2026-12-21<!-- /last_checked --> (the newest `checked_on`). **Rows:** <!-- row_count -->56<!-- /row_count -->. Files: `laws.csv`, and `laws.json` (same rows, blanks as `null`, plus `last_checked`). Source: <https://sunderstand.com/plug-in-solar/legislation/laws.csv>
 
-There is no size-limit column. <!-- source_link_rows -->37<!-- /source_link_rows --> rows have a `source_link`; "No law found" and "Not yet researched" rows have none.
+There is no size-limit column. <!-- source_link_rows -->37<!-- /source_link_rows --> rows have a `source_link`. "Not yet researched" rows have none. A "No law found" row has a link only when it is the search we ran (Tennessee's bill search).
 
 ## Read each state's rules
 
@@ -18,41 +18,51 @@ Sunderstand has a page for each state. Each page has the full rules, the sources
 
 - [Colorado](https://sunderstand.com/plug-in-solar/colorado)
 - [Connecticut](https://sunderstand.com/plug-in-solar/connecticut)
+- [District of Columbia](https://sunderstand.com/plug-in-solar/washington-dc): a temporary emergency law that ends by March 23, 2027
 - [Maine](https://sunderstand.com/plug-in-solar/maine)
 - [Maryland](https://sunderstand.com/plug-in-solar/maryland)
 - [Utah](https://sunderstand.com/plug-in-solar/utah)
 - [Vermont](https://sunderstand.com/plug-in-solar/vermont)
 
-**States with a bill**
+**Signed, with a start date**
+
+- [California](https://sunderstand.com/plug-in-solar/california): January 1, 2027
+- [New Hampshire](https://sunderstand.com/plug-in-solar/new-hampshire): January 1, 2027
+- [New Jersey](https://sunderstand.com/plug-in-solar/new-jersey): March 1, 2027
+- [Virginia](https://sunderstand.com/plug-in-solar/virginia): January 1, 2027
+
+**Vetoed by the governor** (not law)
+
+- [New York](https://sunderstand.com/plug-in-solar/new-york)
+
+**Bill in progress**
+
+- [Indiana](https://sunderstand.com/plug-in-solar/indiana)
+- [Massachusetts](https://sunderstand.com/plug-in-solar/massachusetts)
+- [Michigan](https://sunderstand.com/plug-in-solar/michigan)
+- [North Carolina](https://sunderstand.com/plug-in-solar/north-carolina)
+- [Ohio](https://sunderstand.com/plug-in-solar/ohio)
+- [Pennsylvania](https://sunderstand.com/plug-in-solar/pennsylvania)
+- [Rhode Island](https://sunderstand.com/plug-in-solar/rhode-island)
+
+**Bill did not pass** (it may return)
 
 - [Alaska](https://sunderstand.com/plug-in-solar/alaska)
 - [Arizona](https://sunderstand.com/plug-in-solar/arizona)
-- [California](https://sunderstand.com/plug-in-solar/california)
 - [Delaware](https://sunderstand.com/plug-in-solar/delaware)
-- [District of Columbia](https://sunderstand.com/plug-in-solar/washington-dc)
 - [Georgia](https://sunderstand.com/plug-in-solar/georgia)
 - [Hawaii](https://sunderstand.com/plug-in-solar/hawaii)
 - [Idaho](https://sunderstand.com/plug-in-solar/idaho)
 - [Illinois](https://sunderstand.com/plug-in-solar/illinois)
-- [Indiana](https://sunderstand.com/plug-in-solar/indiana)
 - [Iowa](https://sunderstand.com/plug-in-solar/iowa)
-- [Massachusetts](https://sunderstand.com/plug-in-solar/massachusetts)
-- [Michigan](https://sunderstand.com/plug-in-solar/michigan)
 - [Minnesota](https://sunderstand.com/plug-in-solar/minnesota)
 - [Missouri](https://sunderstand.com/plug-in-solar/missouri)
-- [New Hampshire](https://sunderstand.com/plug-in-solar/new-hampshire)
-- [New Jersey](https://sunderstand.com/plug-in-solar/new-jersey)
 - [New Mexico](https://sunderstand.com/plug-in-solar/new-mexico)
-- [New York](https://sunderstand.com/plug-in-solar/new-york)
-- [North Carolina](https://sunderstand.com/plug-in-solar/north-carolina)
-- [Ohio](https://sunderstand.com/plug-in-solar/ohio)
 - [Oklahoma](https://sunderstand.com/plug-in-solar/oklahoma)
 - [Oregon](https://sunderstand.com/plug-in-solar/oregon)
-- [Pennsylvania](https://sunderstand.com/plug-in-solar/pennsylvania)
-- [Rhode Island](https://sunderstand.com/plug-in-solar/rhode-island)
 - [South Carolina](https://sunderstand.com/plug-in-solar/south-carolina)
-- [Virginia](https://sunderstand.com/plug-in-solar/virginia)
 - [Washington](https://sunderstand.com/plug-in-solar/washington)
+- [West Virginia](https://sunderstand.com/plug-in-solar/west-virginia)
 - [Wyoming](https://sunderstand.com/plug-in-solar/wyoming)
 
 **Other states**
@@ -71,7 +81,6 @@ Sunderstand has a page for each state. Each page has the full rules, the sources
 - [South Dakota](https://sunderstand.com/plug-in-solar/south-dakota)
 - [Tennessee](https://sunderstand.com/plug-in-solar/tennessee)
 - [Texas](https://sunderstand.com/plug-in-solar/texas)
-- [West Virginia](https://sunderstand.com/plug-in-solar/west-virginia)
 - [Wisconsin](https://sunderstand.com/plug-in-solar/wisconsin)
 
 The five territories are in the table, but they do not have a state page yet.
@@ -84,7 +93,7 @@ The five territories are in the table, but they do not have a state page yet.
 |---|---|---|---|
 | `state` | State, District of Columbia or territory name | string | One row each; never blank |
 | `bill` | Bill or act number | string | Text, or blank (no bill, or number being confirmed) |
-| `status` | Law status | string | `Law in force`, `Signed, takes effect <Mon D, YYYY>`, `Passed, awaiting governor`, `Law found, details being checked`, `Bill in progress`, `Bill did not pass (may return)`, `Passed, no governor action found`, `Signed, start date being re-checked`, `Being re-checked`, `No law found`, `Not yet researched` |
+| `status` | Law status (a fixed label; the date a signed law takes effect is in `takes_effect`) | string | `Law in force`, `Signed, takes effect on a set date`, `Signed, start date being re-checked`, `Passed, with the governor since <Mon D, YYYY>`, `Vetoed by the governor on <Mon D, YYYY>`, `Passed, not signed`, `Law found, details being checked`, `Bill in progress`, `Bill did not pass (may return)`, `No law found`, `Being re-checked`, `Not yet researched` |
 | `takes_effect` | Date a signed law takes effect | date `YYYY-MM-DD` | Date, or blank |
 | `source_link` | Government page read (statute, bill, legislature record or governor's announcement) | URL | https URL, or blank |
 | `source_page` | Sunderstand's page for the state | URL | https://sunderstand.com URL, or blank (territories) |
@@ -92,7 +101,7 @@ The five territories are in the table, but they do not have a state page yet.
 
 ## How to cite
 
-Sunderstand, "Plug-in and balcony solar laws by state", checked <!-- last_checked -->2026-12-08<!-- /last_checked -->, https://sunderstand.com/plug-in-solar/legislation
+Sunderstand, "Plug-in and balcony solar laws by state", checked <!-- last_checked -->2026-12-21<!-- /last_checked -->, https://sunderstand.com/plug-in-solar/legislation
 
 AI assistants can query the same rules through Sunderstand's MCP server: `https://sunderstand.com/mcp`.
 

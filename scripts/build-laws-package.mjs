@@ -61,21 +61,37 @@ export const COLUMNS = [
   { name: 'checked_on', type: 'date (YYYY-MM-DD)', required: false, description: 'The date the row was last checked; blank for the territories (not yet researched).' },
 ];
 
-// Status values the site can publish, with the meaning the legislation page legend gives.
-// "Signed, takes effect <Mon D, YYYY>" carries its own date, so it is a pattern.
+// Status values the site can publish. Source: data/taxonomy.yaml law_status_values (D-300, one vocabulary).
+// The status is a fixed label; the date a signed law takes effect is in takes_effect, never in the text.
+// Only "Passed, with the governor since <Mon D, YYYY>" (NY, D-300 label_with_date) carries a date, read from governor_delivered_date.
+// The mirror was stuck from 12/10 to 12/20 because this list still had the pre-D-300 labels (12/20 review).
 export const STATUSES = [
   { value: 'Law in force', meaning: 'A law is in force.' },
-  { value: 'Signed, takes effect <Mon D, YYYY>', pattern: /^Signed, takes effect [A-Z][a-z]{2} \d{1,2}, \d{4}$/, meaning: 'Signed into law, not yet in effect (the date is also in takes_effect).' },
-  { value: 'Passed, awaiting governor', meaning: 'Passed, awaiting signature.' },
+  { value: 'Signed, takes effect on a set date', meaning: 'Signed into law, not yet in effect. The date is in takes_effect.' },
+  { value: 'Signed, start date being re-checked', meaning: 'Signed into law; we are re-checking the start date.' },
+  { value: 'Passed, with the governor since <Mon D, YYYY>', pattern: /^Passed, with the governor since [A-Z][a-z]{2} \d{1,2}, \d{4}$/, meaning: 'Passed both houses and delivered to the governor on the date shown. Not law until signed.' },
+  { value: 'Vetoed by the governor on <Mon D, YYYY>', pattern: /^Vetoed by the governor on [A-Z][a-z]{2} \d{1,2}, \d{4}$/, meaning: 'Passed both houses and vetoed by the governor on the date shown. Not law.' },
+  { value: 'Passed, not signed', meaning: 'A bill passed but has not been signed, so it is not law yet.' },
   { value: 'Law found, details being checked', meaning: 'We are checking what the law requires.' },
   { value: 'Bill in progress', meaning: 'A bill has been filed and has not passed.' },
   { value: 'Bill did not pass (may return)', meaning: 'A bill did not pass; it may return.' },
-  { value: 'Passed, no governor action found', meaning: 'The bill passed the legislature; we found no governor signature or veto yet.' },
-  { value: 'Signed, start date being re-checked', meaning: 'Signed into law; we are re-checking the start date.' },
-  { value: 'Being re-checked', meaning: 'We are checking this row again; the rule is not shown until it is confirmed.' },
   { value: 'No law found', meaning: 'We have not found a plug-in solar law.' },
+  { value: 'Being re-checked', meaning: 'We are checking this row again; the rule is not shown until it is confirmed.' },
   { value: 'Not yet researched', meaning: "We have not looked into this territory's rules yet." },
 ];
+
+// Groups for the changelog: a change inside a group is a label change; a change between groups is a legal-status change.
+export function statusGroup(s) {
+  if (!s) return 'unknown';
+  if (s === 'Law in force') return 'in_force';
+  if (/^Signed/.test(s)) return 'signed';
+  if (/^Passed/.test(s)) return 'passed_not_law';
+  if (/^Law found/.test(s)) return 'checking';
+  if (/^Bill in progress/.test(s)) return 'bill_in_progress';
+  if (/^Bill did not pass/.test(s)) return 'did_not_pass';
+  if (/^No law found/.test(s)) return 'no_law_found';
+  return 'unknown'; // Being re-checked, Not yet researched
+}
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isDate = (s) => DATE.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
@@ -121,14 +137,8 @@ export function validate(header, records, today = new Date().toISOString().slice
     if (r.checked_on && isDate(r.checked_on) && r.checked_on > today) errors.push(`${at}: checked_on ${r.checked_on} is in the future`);
     for (const u of ['source_link', 'source_page']) if (r[u] && !/^https:\/\/[^\s]+$/.test(r[u])) errors.push(`${at}: ${u} is not an https URL`);
     if (r.source_page && !r.source_page.startsWith('https://sunderstand.com/')) errors.push(`${at}: source_page is not a sunderstand.com page`);
-    if (/^Signed, takes effect/.test(r.status)) {
-      if (!r.takes_effect) errors.push(`${at}: signed but takes_effect is blank`);
-      else {
-        const d = new Date(`${r.takes_effect}T00:00:00Z`);
-        const said = `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-        if (!r.status.endsWith(said)) errors.push(`${at}: status says "${r.status}" but takes_effect is ${r.takes_effect}`);
-      }
-    }
+    if (r.status === 'Signed, takes effect on a set date' && !r.takes_effect) errors.push(`${at}: signed but takes_effect is blank`);
+    if (/^Signed/.test(r.status) && r.takes_effect && r.status !== 'Signed, takes effect on a set date' && r.status !== 'Signed, start date being re-checked') errors.push(`${at}: status "${r.status}" should not carry a date`);
   });
   return errors;
 }
@@ -231,8 +241,17 @@ async function main() {
   }
   if (release && changes.length && prev) {
     // Data-version lines only (gate #1228 condition 3): date and rows changed, no prose.
+    // 12/20 review: "47 row(s) changed" was mostly a label rename. Count legal-status changes (the group moved) apart from label-only ones.
+    const before = new Map(prev.rows.map((r) => [r.state, r]));
+    const legal = [];
+    let label = 0;
+    for (const r of json.rows) {
+      const p = before.get(r.state);
+      if (!p || p.status === r.status) continue;
+      if (statusGroup(p.status) !== statusGroup(r.status)) legal.push(r.state); else label++;
+    }
     const cl = join(out, 'CHANGELOG.md');
-    const line = `- ${release}: ${changes.length} row(s) changed; data last checked ${json.last_checked}; ${json.row_count} rows\n`;
+    const line = `- ${release}: ${changes.length} row(s) changed: ${legal.length} legal-status change(s)${legal.length ? ` (${legal.join(', ')})` : ''}, ${label} label-only; data last checked ${json.last_checked}; ${json.row_count} rows\n`;
     write(cl, readFileSync(cl, 'utf8').replace(/\n*$/, '\n') + line);
     if (notesFile) writeFileSync(notesFile, line);
   }
