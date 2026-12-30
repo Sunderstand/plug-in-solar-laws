@@ -5,7 +5,7 @@
   "canonical_url": "https://sunderstand.com/plug-in-solar/legislation",
   "source_csv": "https://sunderstand.com/plug-in-solar/legislation/laws.csv",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "row_count": 56,
   "columns": [
     {
@@ -88,7 +88,7 @@
       "takes_effect": "2026-07-01",
       "source_link": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1532?ys=2026RS",
       "source_page": "https://sunderstand.com/plug-in-solar/maryland",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Utah",
@@ -124,7 +124,7 @@
       "takes_effect": "2027-01-01",
       "source_link": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?id=21262026&sy=2026&txtFormat=html",
       "source_page": "https://sunderstand.com/plug-in-solar/new-hampshire",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "New Jersey",
@@ -133,7 +133,7 @@
       "takes_effect": "2027-03-01",
       "source_link": "https://pub.njleg.gov/Bills/2026/AL26/82_.HTM",
       "source_page": "https://sunderstand.com/plug-in-solar/new-jersey",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Virginia",
@@ -142,7 +142,7 @@
       "takes_effect": "2027-01-01",
       "source_link": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1212.1/",
       "source_page": "https://sunderstand.com/plug-in-solar/virginia",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Indiana",
@@ -160,7 +160,7 @@
       "takes_effect": null,
       "source_link": "https://malegislature.gov/Bills/194/H5175",
       "source_page": "https://sunderstand.com/plug-in-solar/massachusetts",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Michigan",
@@ -169,7 +169,7 @@
       "takes_effect": null,
       "source_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5764",
       "source_page": "https://sunderstand.com/plug-in-solar/michigan",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "North Carolina",
@@ -178,7 +178,7 @@
       "takes_effect": null,
       "source_link": "https://www.ncleg.gov/BillLookUp/2025/H1129",
       "source_page": "https://sunderstand.com/plug-in-solar/north-carolina",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Ohio",
@@ -187,16 +187,7 @@
       "takes_effect": null,
       "source_link": "https://ohiohouse.gov/legislation/136/hb755/status",
       "source_page": "https://sunderstand.com/plug-in-solar/ohio",
-      "checked_on": "2026-12-27"
-    },
-    {
-      "state": "Pennsylvania",
-      "bill": "HB 1971",
-      "status": "Bill in progress",
-      "takes_effect": null,
-      "source_link": "https://www.palegis.us/legislation/bills/2025/hb1971",
-      "source_page": "https://sunderstand.com/plug-in-solar/pennsylvania",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-30"
     },
     {
       "state": "Rhode Island",
@@ -332,6 +323,15 @@
       "source_link": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4080",
       "source_page": "https://sunderstand.com/plug-in-solar/oregon",
       "checked_on": "2026-12-27"
+    },
+    {
+      "state": "Pennsylvania",
+      "bill": "HB 1971",
+      "status": "Bill did not pass (may return)",
+      "takes_effect": null,
+      "source_link": "https://www.palegis.us/legislation/bills/2025/hb1971",
+      "source_page": "https://sunderstand.com/plug-in-solar/pennsylvania",
+      "checked_on": "2026-12-30"
     },
     {
       "state": "South Carolina",
