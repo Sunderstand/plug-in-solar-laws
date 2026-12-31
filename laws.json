@@ -5,7 +5,7 @@
   "canonical_url": "https://sunderstand.com/plug-in-solar/legislation",
   "source_csv": "https://sunderstand.com/plug-in-solar/legislation/laws.csv",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "row_count": 56,
   "columns": [
     {
@@ -52,7 +52,7 @@
       "takes_effect": "2026-08-12",
       "source_link": "https://leg.colorado.gov/bills/HB26-1007",
       "source_page": "https://sunderstand.com/plug-in-solar/colorado",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-31"
     },
     {
       "state": "Connecticut",
