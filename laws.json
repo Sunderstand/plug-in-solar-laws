@@ -5,7 +5,7 @@
   "canonical_url": "https://sunderstand.com/plug-in-solar/legislation",
   "source_csv": "https://sunderstand.com/plug-in-solar/legislation/laws.csv",
   "license": "CC-BY-4.0",
-  "last_checked": "2027-01-01",
+  "last_checked": "2027-01-02",
   "row_count": 56,
   "columns": [
     {
@@ -97,7 +97,7 @@
       "takes_effect": "2026-07-01",
       "source_link": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1532?ys=2026RS",
       "source_page": "https://sunderstand.com/plug-in-solar/maryland",
-      "checked_on": "2026-12-30"
+      "checked_on": "2027-01-02"
     },
     {
       "state": "New Hampshire",
@@ -142,7 +142,7 @@
       "takes_effect": "2027-03-01",
       "source_link": "https://pub.njleg.gov/Bills/2026/AL26/82_.HTM",
       "source_page": "https://sunderstand.com/plug-in-solar/new-jersey",
-      "checked_on": "2026-12-30"
+      "checked_on": "2027-01-02"
     },
     {
       "state": "Indiana",
@@ -170,6 +170,15 @@
       "source_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5764",
       "source_page": "https://sunderstand.com/plug-in-solar/michigan",
       "checked_on": "2026-12-30"
+    },
+    {
+      "state": "Missouri",
+      "bill": "HB 162",
+      "status": "Bill in progress",
+      "takes_effect": null,
+      "source_link": "https://www.house.mo.gov/Bill.aspx?bill=HB162&year=2027&code=R",
+      "source_page": "https://sunderstand.com/plug-in-solar/missouri",
+      "checked_on": "2027-01-01"
     },
     {
       "state": "North Carolina",
@@ -289,15 +298,6 @@
       "checked_on": "2026-12-27"
     },
     {
-      "state": "Missouri",
-      "bill": "HB 2528; HB 2444",
-      "status": "Bill did not pass (may return)",
-      "takes_effect": null,
-      "source_link": "https://house.mo.gov/bill.aspx?bill=HB2528&year=2026&code=R",
-      "source_page": "https://sunderstand.com/plug-in-solar/missouri",
-      "checked_on": "2026-12-27"
-    },
-    {
       "state": "New Mexico",
       "bill": "SB 157",
       "status": "Bill did not pass (may return)",
@@ -340,7 +340,7 @@
       "takes_effect": null,
       "source_link": "https://www.palegis.us/legislation/bills/2025/hb1971",
       "source_page": "https://sunderstand.com/plug-in-solar/pennsylvania",
-      "checked_on": "2026-12-30"
+      "checked_on": "2027-01-02"
     },
     {
       "state": "Washington",
